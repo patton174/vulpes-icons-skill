@@ -31,7 +31,8 @@ should live. Nothing to install: the scripts carry their own copy of the runtime
    `<name>.prototype.svg` (what the still picture is compared with — leave it untouched).
 4. **Split into parts** for the story: group pieces that move together, split a path where the story needs two parts
    to move apart, set each part's origin `o` to the point it turns or scales around (a hinge, a base, a centre).
-   Never change a coordinate: the rest picture must stay the prototype. Things that only exist during the motion
+   Never change a coordinate: the rest picture must stay the prototype. Copy markup from the `new.mjs` / `fetch.mjs`
+   output, never from memory — libraries redraw icons between versions, and a remembered path is often an old one. Things that only exist during the motion
    (a dropped ball, sparks, a trail) are extra parts, invisible at rest (`hidden: true`, or `rest0: true` for strokes).
 5. **Write the click, then the hover** (rules below; data format in `reference/format.md`; recipes in
    `reference/motion.md`; finished examples in `examples/`).
@@ -42,6 +43,17 @@ should live. Nothing to install: the scripts carry their own copy of the runtime
    whether the story reads.
 8. **Use it:** `node $S/export.mjs <name>.icon.mjs` writes `<name>.json` and prints how to use it with
    `vulpes-icons`, `vulpes-icons-react` or `vulpes-icons-vue` (or how to contribute it to the library).
+
+## Keep related icons consistent
+
+- **Another direction or a mirror image of an existing motion icon** (arrow-left of arrow-up, chevron-up of
+  chevron-down, rotate-ccw of rotate-cw, redo of undo, panel-right of panel-left): do not animate it again. Write
+  `{ "name": "arrow-left", "source": { … }, "derive": { "from": "arrow-up", "rotate": -90 } }` (`rotate` in degrees
+  clockwise, `mirror: "x"` or `"y"`); vulpes-icons wraps the base icon's parts in one static transform, so the two
+  always move the same way. Check that the transformed base matches the new prototype (`check.mjs` does).
+- **A sibling of an existing icon** (user / users, lock-open / lock, minus / plus, upload / download, eye-off / eye,
+  one icon in two libraries): reuse the sibling's tracks — import its data and map part names — and only change what
+  the drawing forces you to (a direction, an extra part, a symmetry step). Same family, same motion.
 
 ## The quality bar (check.mjs measures all of it)
 

@@ -23,6 +23,18 @@ export default {
 
 The grid is 24 × 24 units, y pointing down. Time is in frames at 60 fps (frame 30 = 0.5 s).
 
+## Derived icons
+
+An icon that is only another direction of an existing one has no parts or tracks of its own:
+
+```json
+{ "name": "chevron-up", "source": { "library": "lucide", "name": "chevron-up" }, "derive": { "from": "chevron-down", "rotate": 180 } }
+```
+
+`rotate`: degrees clockwise around the centre (90, -90, 180). `mirror`: `"x"` (left ↔ right) or `"y"` (top ↔ bottom),
+applied before the rotation. The base icon's drawing and motion are wrapped in `<g transform="…">`; `optical` offsets
+are turned with it.
+
 ## Parts
 
 `svg(parts)` builds the drawing. A part is one of:

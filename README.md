@@ -5,7 +5,7 @@ original. On hover it plays a short preview, and on click a small story about wh
 checked against a measurable quality bar.
 
 The skill works with icons from **Lucide, Tabler, Heroicons, Iconoir and Feather**. Its output plays with
-[vulpes-icons](https://github.com/patton174/vulpes-icons) in React, Vue, plain JS or as a web component.
+[vulpes-icons](https://github.com/patton174/vulpes-icons) in React, Vue, plain JS or as a web component ([see them all](https://patton174.github.io/vulpes-icons/)).
 
 ```
 > make the bell icon from Tabler animated: it's our notifications button

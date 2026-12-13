@@ -7,7 +7,7 @@
 - 点击时演一个跟按钮用途有关的小故事；
 - 用一套量化标准检查：时长、幅度、不急停急起、悬停中点击接得上、静止画面等于原图。
 
-原型可以取自 **Lucide、Tabler、Heroicons、Iconoir、Feather**。做出来的图标由 [vulpes-icons](https://github.com/patton174/vulpes-icons) 播放，React、Vue、普通 JS、网页组件都能用。
+原型可以取自 **Lucide、Tabler、Heroicons、Iconoir、Feather**。做出来的图标由 [vulpes-icons](https://github.com/patton174/vulpes-icons) 播放，React、Vue、普通 JS、网页组件都能用（[在线看全部图标](https://patton174.github.io/vulpes-icons/)）。
 
 ## 安装
 
