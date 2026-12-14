@@ -15,9 +15,9 @@
 [See the icons](https://patton174.github.io/vulpes-icons/) · [Icon library](https://github.com/patton174/vulpes-icons) · [SKILL.md](./skills/motion-icon/SKILL.md) · [中文](./README.zh-CN.md)
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-npm-dark.svg"><a href="https://www.npmjs.com/package/vulpes-icons-skill"><img src="./docs/images/badge-npm-light.svg" height="22" alt="vulpes-icons-skill on npm"></a></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-agents-dark.svg"><a href="#install"><img src="./docs/images/badge-agents-light.svg" height="22" alt="works in 70+ agents"></a></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-licence-dark.svg"><a href="./LICENSE.md"><img src="./docs/images/badge-licence-light.svg" height="22" alt="licence: MIT + Commons Clause"></a></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-npm-dark.svg"><img src="./docs/images/badge-npm-light.svg" height="22" alt="vulpes-icons-skill on npm"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-agents-dark.svg"><img src="./docs/images/badge-agents-light.svg" height="22" alt="works in 70+ agents"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-licence-dark.svg"><img src="./docs/images/badge-licence-light.svg" height="22" alt="licence: MIT + Commons Clause"></picture>
 </p>
 
 </div>
@@ -109,7 +109,7 @@ looping preview. `--dry-run` writes the two files to `./vulpes-icons-pr/` instea
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/images/vulpes-app-en-dark.webp">
-  <a href="https://novel-agent.cn/"><img src="./docs/images/vulpes-app-en-light.webp" width="880" alt="Vulpes, an AI writers' room for web fiction: Chapter 300, still on canon. Free download at novel-agent.cn"></a>
+  <img src="./docs/images/vulpes-app-en-light.webp" width="880" alt="Vulpes, an AI writers' room for web fiction: Chapter 300, still on canon. Free download at novel-agent.cn">
 </picture>
 
 The quality bar this skill checks against was worked out while drawing the icons for **[Vulpes](https://novel-agent.cn/)**,

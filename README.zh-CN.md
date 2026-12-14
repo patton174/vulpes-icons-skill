@@ -15,9 +15,9 @@
 [在线看图标](https://patton174.github.io/vulpes-icons/) · [图标库](https://github.com/patton174/vulpes-icons) · [SKILL.md](./skills/motion-icon/SKILL.md) · [English](./README.md)
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-npm-dark.svg"><a href="https://www.npmjs.com/package/vulpes-icons-skill"><img src="./docs/images/badge-npm-light.svg" height="22" alt="vulpes-icons-skill on npm"></a></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-agents-dark.svg"><a href="#安装"><img src="./docs/images/badge-agents-light.svg" height="22" alt="works in 70+ agents"></a></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-licence-dark.svg"><a href="./LICENSE.md"><img src="./docs/images/badge-licence-light.svg" height="22" alt="licence: MIT + Commons Clause"></a></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-npm-dark.svg"><img src="./docs/images/badge-npm-light.svg" height="22" alt="vulpes-icons-skill on npm"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-agents-dark.svg"><img src="./docs/images/badge-agents-light.svg" height="22" alt="works in 70+ agents"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-licence-dark.svg"><img src="./docs/images/badge-licence-light.svg" height="22" alt="licence: MIT + Commons Clause"></picture>
 </p>
 
 </div>
@@ -73,7 +73,7 @@ node skills/motion-icon/scripts/contribute.mjs bell.icon.mjs --agent "Claude Cod
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/images/vulpes-app-zh-dark.webp">
-  <a href="https://novel-agent.cn/"><img src="./docs/images/vulpes-app-zh-light.webp" width="880" alt="Vulpes，写网文的 AI 编辑部：写到第三百章，也不吃书。免费下载：novel-agent.cn"></a>
+  <img src="./docs/images/vulpes-app-zh-light.webp" width="880" alt="Vulpes，写网文的 AI 编辑部：写到第三百章，也不吃书。免费下载：novel-agent.cn">
 </picture>
 
 这个技能检查用的那套标准，是给 **[Vulpes](https://novel-agent.cn/)** 画图标时一点点定下来的。Vulpes 是写长篇小说的 AI 工作台：四个 AI 助手陪你开书、写章、查错、去 AI 味；人物、设定、伏笔和每一章发生过的事都替你记着，写到第三百章也不吃书。模型用你自己的 Key，书稿只存在你的电脑上。免费，有 macOS 和 Windows 版。**[免费下载 →](https://novel-agent.cn/download/)**
