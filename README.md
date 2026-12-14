@@ -66,5 +66,10 @@ node skills/motion-icon/scripts/preview.mjs bell.icon.mjs
 
 ## Licence
 
-MIT. The example icons' still drawings are from Lucide (ISC) and Tabler Icons (MIT); see [THIRD-PARTY.md](./THIRD-PARTY.md). Icons you make
-keep the licence of the library their drawing came from. `reference/libraries.md` lists them.
+MIT with the [Commons Clause](https://commonsclause.com/): free to use, at home or at work, for any project, paid work
+for clients included; not to sell (no selling the skill, and no paid product, hosted service or support whose value
+comes mainly from it). **The icons you make are yours, commercial use included.** Full terms: [LICENSE.md](./LICENSE.md).
+
+The still drawing of an icon keeps the licence of the library it came from (all five allow commercial use;
+`reference/libraries.md` lists them). The example icons' drawings are from Lucide (ISC) and Tabler Icons (MIT), and
+`scripts/lib/` is a copy of vulpes-icons under plain MIT; see [THIRD-PARTY.md](./THIRD-PARTY.md).

@@ -39,4 +39,10 @@ npx vulpes-icons-skill --project                 # 只装进当前项目
 
 ## 许可证
 
-本仓库用 MIT 许可证。示例图标的静止画面来自 Lucide（ISC 许可证）和 Tabler Icons（MIT 许可证），声明见 [THIRD-PARTY.md](./THIRD-PARTY.md)。自己做的图标，沿用原型所属图标库的许可证。
+MIT 许可证加 [Commons Clause](https://commonsclause.com/) 附加条款：
+
+- **随便用**：个人、公司、开源或商业项目都可以，给客户做付费的活也可以；
+- **不能拿技能卖钱**：不能转卖技能本身，也不能做主要靠它赚钱的收费产品、托管服务或付费支持；
+- **用它做出来的图标归你**，可以商用。
+
+完整条款见 [LICENSE.md](./LICENSE.md)。图标的静止画面沿用原型所属图标库的许可证（五个库都允许商用，`reference/libraries.md` 有列表）。示例图标的静止画面来自 Lucide（ISC）和 Tabler Icons（MIT）；`scripts/lib/` 是 vulpes-icons 的副本，只用 MIT。声明见 [THIRD-PARTY.md](./THIRD-PARTY.md)。

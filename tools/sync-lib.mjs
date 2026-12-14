@@ -21,4 +21,6 @@ execFileSync(path.join(LIB, 'node_modules/.bin/esbuild'), [pentry, '--bundle', '
 fs.rmSync(pentry)
 const ver = JSON.parse(fs.readFileSync(path.join(LIB, 'packages/core/package.json'), 'utf8')).version
 fs.writeFileSync(path.join(OUT, 'VERSION'), ver + '\n')
+// the library is MIT on its own (no Commons Clause): its licence travels with the copy
+fs.copyFileSync(path.join(LIB, 'LICENSE'), path.join(OUT, 'LICENSE'))
 console.log('synced vulpes-icons', ver, '→', path.relative(ROOT, OUT))

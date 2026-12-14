@@ -1,6 +1,7 @@
 ---
 name: motion-icon
 description: Make an animated line icon — a hover preview plus a click story — from a Lucide, Tabler, Heroicons, Iconoir or Feather icon, checked against a measurable quality bar (enough motion, no jerks, smooth hand-over from hover to click, still picture identical to the original). Use when asked to animate an icon, make a motion or animated icon, or give an SVG line icon a hover / click animation.
+license: MIT with the Commons Clause (free to use, not to sell; the icons you make are yours, commercial use included). See LICENSE.md
 ---
 
 # Motion icon
