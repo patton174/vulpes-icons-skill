@@ -1,20 +1,50 @@
-# motion-icon — an agent skill for animated line icons
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/logo-dark.svg">
+  <img src="./docs/images/logo-light.svg" width="280" alt="The motion-icon logo: the name in the middle of three rings of small line icons that fade outwards and slowly turn; one at a time an inner icon swells, turns gold and acts out its click.">
+</picture>
+
+**An agent skill that turns any line icon into an animated one.**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/hero-en-dark.svg">
+  <img src="./docs/images/hero-en-light.svg" width="880" alt="A terminal: someone asks their agent to animate the Tabler bell for a notifications button; the skill fetches the icon, writes its story, passes the check and writes the files. Beside it, the bell rings.">
+</picture>
+
+[See the icons](https://patton174.github.io/vulpes-icons/) · [Icon library](https://github.com/patton174/vulpes-icons) · [SKILL.md](./skills/motion-icon/SKILL.md) · [中文](./README.zh-CN.md)
+
+<p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-npm-dark.svg"><a href="https://www.npmjs.com/package/vulpes-icons-skill"><img src="./docs/images/badge-npm-light.svg" height="22" alt="vulpes-icons-skill on npm"></a></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-agents-dark.svg"><a href="#install"><img src="./docs/images/badge-agents-light.svg" height="22" alt="works in 70+ agents"></a></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-licence-dark.svg"><a href="./LICENSE.md"><img src="./docs/images/badge-licence-light.svg" height="22" alt="licence: MIT + Commons Clause"></a></picture>
+</p>
+
+</div>
+
+<br>
 
 Give an AI agent one line icon and it hands back an animated version. At rest the animated icon is exactly the
 original. On hover it plays a short preview, and on click a small story about what the button does. The result is
 checked against a measurable quality bar.
 
 The skill works with icons from **Lucide, Tabler, Heroicons, Iconoir and Feather**. Its output plays with
-[vulpes-icons](https://github.com/patton174/vulpes-icons) in React, Vue, plain JS or as a web component ([see them all](https://patton174.github.io/vulpes-icons/)).
+[vulpes-icons](https://github.com/patton174/vulpes-icons) in React, Vue, plain JS or as a web component.
 
-```
-> make the bell icon from Tabler animated: it's our notifications button
+## How it works
 
-  fetch tabler:bell → split into bell + clapper, origin at the top knob
-  story: tips back, swings in shrinking arcs, clapper lags behind, sound waves drawn on each side
-  check: PASS  hover 25 f, peak 3.4 · click 47 f, peak 6.2 · still = prototype
-  → bell.icon.mjs, bell.preview.html, bell.json
-```
+| | step | what happens |
+|---|---|---|
+| 1 | **Story** | one or two sentences: what does the button do, acted out? |
+| 2 | **Prototype** | `fetch.mjs` finds the original drawing and lists its pieces with coordinates |
+| 3 | **Scaffold** | `new.mjs` writes `<name>.icon.mjs` from the prototype |
+| 4 | **Parts and motion** | the agent groups the pieces into parts and writes the click, then the hover |
+| 5 | **Check** | `check.mjs` until it passes: durations, distances, no hard stops, hover-to-click hand-over, still picture = original |
+| 6 | **Preview** | `preview.mjs` makes a page to watch it at 16–96 px, light and dark, in slow motion |
+| 7 | **Export** | `export.mjs` writes the JSON the runtime plays, with usage snippets |
+| 8 | **Contribute** | only if you ask: `contribute.mjs` sends it to the library as a pull request |
+
+The full workflow is in [SKILL.md](./skills/motion-icon/SKILL.md).
 
 ## Install
 
@@ -42,7 +72,7 @@ Iconify. There is nothing else to install: they carry their own copy of the vulp
 
 | | |
 |---|---|
-| `SKILL.md` | the workflow: story first → prototype → parts → click and hover → check → preview → export |
+| `SKILL.md` | the workflow above, written for the agent, with the rules for a good story |
 | `scripts/fetch.mjs` | search the five libraries, fetch an icon, list its pieces with coordinates |
 | `scripts/new.mjs` | scaffold `<name>.icon.mjs` from a prototype |
 | `scripts/check.mjs` | the quality bar: PASS/FAIL, the numbers, a speed sparkline, and a fix for each problem |
@@ -75,6 +105,19 @@ the website shows your avatar and the agent's logo next to it. A review bot chec
 looping preview. `--dry-run` writes the two files to `./vulpes-icons-pr/` instead. See the library's
 [CONTRIBUTING.md](https://github.com/patton174/vulpes-icons/blob/main/CONTRIBUTING.md).
 
+## Born in Vulpes
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/vulpes-app-en-dark.webp">
+  <a href="https://novel-agent.cn/"><img src="./docs/images/vulpes-app-en-light.webp" width="880" alt="Vulpes, an AI writers' room for web fiction: Chapter 300, still on canon. Free download at novel-agent.cn"></a>
+</picture>
+
+The quality bar this skill checks against was worked out while drawing the icons for **[Vulpes](https://novel-agent.cn/)**,
+a desktop workbench for writing long novels with AI. Four assistants plan the book, draft chapters, check each one for
+contradictions and the AI tone, and keep track of who knows what and which threads are still open, so chapter 300
+still agrees with chapter 3. Your manuscripts stay on your computer and you bring your own model key. Free for macOS
+and Windows; the interface is in Chinese. **[Download →](https://novel-agent.cn/download/)**
+
 ## Updating the bundled runtime
 
 `node tools/sync-lib.mjs` rebuilds `skills/motion-icon/scripts/lib/` from a vulpes-icons checkout next to this one
@@ -88,4 +131,5 @@ comes mainly from it). **The icons you make are yours, commercial use included.*
 
 The still drawing of an icon keeps the licence of the library it came from (all five allow commercial use;
 `reference/libraries.md` lists them). The example icons' drawings are from Lucide (ISC) and Tabler Icons (MIT), and
-`scripts/lib/` is a copy of vulpes-icons under plain MIT; see [THIRD-PARTY.md](./THIRD-PARTY.md).
+`scripts/lib/` is a copy of vulpes-icons under plain MIT; see [THIRD-PARTY.md](./THIRD-PARTY.md). The Vulpes banner
+(`docs/images/vulpes-app-*`) shows the Vulpes app and its logo and is not covered by this licence.
