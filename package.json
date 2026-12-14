@@ -1,0 +1,40 @@
+{
+  "name": "vulpes-icons-skill",
+  "version": "0.1.0",
+  "description": "motion-icon, an agent skill that animates any Lucide, Tabler, Heroicons, Iconoir or Feather icon. One command installs it into Claude Code, Codex, Cursor, Gemini CLI, OpenCode and 70+ other agents.",
+  "type": "module",
+  "bin": {
+    "vulpes-icons-skill": "bin/install.mjs"
+  },
+  "files": [
+    "bin",
+    "skills",
+    "THIRD-PARTY.md"
+  ],
+  "dependencies": {
+    "skills": "^1.10.1"
+  },
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "keywords": [
+    "agent-skills",
+    "skill",
+    "claude-code",
+    "codex",
+    "cursor",
+    "animated-icons",
+    "motion-icons",
+    "lucide",
+    "tabler",
+    "vulpes-icons"
+  ],
+  "license": "MIT",
+  "author": "patton174",
+  "homepage": "https://patton174.github.io/vulpes-icons/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/patton174/vulpes-icons-skill.git"
+  },
+  "bugs": "https://github.com/patton174/vulpes-icons-skill/issues"
+}

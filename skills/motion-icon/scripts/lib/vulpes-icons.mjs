@@ -1143,6 +1143,8 @@ function svgAttrs(def, o = {}) {
     ...o.optical && def.optical ? { style: `--vi-stroke:${o.absoluteStrokeWidth ? +(sw * 24 / px).toFixed(4) : sw}` } : {},
     "stroke-linecap": "round",
     "stroke-linejoin": "round",
+    // the story may draw past the 24 × 24 box (a layer falling in, an arrow leaving): never clip it
+    overflow: "visible",
     class: ["vulpes-icon", `vulpes-icon-${def.name}`, o.className].filter(Boolean).join(" "),
     "data-motion-icon": def.name,
     "aria-hidden": "true"

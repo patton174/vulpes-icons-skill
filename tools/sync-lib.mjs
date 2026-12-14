@@ -1,11 +1,11 @@
-// Rebuilds the copy of vulpes-icons the skill carries (motion-icon/scripts/lib) from a vulpes-icons checkout.
+// Rebuilds the copy of vulpes-icons the skill carries (skills/motion-icon/scripts/lib) from a vulpes-icons checkout.
 // Usage: node tools/sync-lib.mjs [path to vulpes-icons]   (default: ../vulpes-icons)
 import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 const ROOT = path.resolve(import.meta.dirname, '..')
 const LIB = path.resolve(process.argv[2] ?? path.join(ROOT, '../vulpes-icons'))
-const OUT = path.join(ROOT, 'motion-icon/scripts/lib')
+const OUT = path.join(ROOT, 'skills/motion-icon/scripts/lib')
 execFileSync(process.execPath, [path.join(LIB, 'scripts/build.mjs')], { stdio: 'inherit' })
 const dist = path.join(LIB, 'packages/core/dist')
 const entry = path.join(dist, '.skill-entry.js')

@@ -11,9 +11,19 @@
 
 ## 安装
 
-技能就是 `motion-icon/` 这个文件夹（标准的 `SKILL.md` 格式），复制到 agent 读技能的位置即可，例如 Claude Code 是 `~/.claude/skills/` 或项目里的 `.claude/skills/`。
+一条命令装进你在用的编程 agent。它会找出本机装了的 Claude Code、Codex、Cursor、Gemini CLI、OpenCode、GitHub Copilot 等七十多种 agent，问你装进哪几个：
 
-脚本需要 Node 20 以上，还要能联网（从 npm 经 jsDelivr 或 Iconify 取原图标）。其他什么都不用装，运行时和检查器已经打包在 `motion-icon/scripts/lib/` 里。
+```bash
+npx vulpes-icons-skill                           # 自己选 agent，所有项目都能用
+npx vulpes-icons-skill -a claude-code codex -y   # 直接装进这两个，不再询问
+npx vulpes-icons-skill --project                 # 只装进当前项目
+```
+
+安装命令需要 Node 22.20 以上。认得哪些 agent、各自的技能放在哪，用的是 [skills](https://github.com/vercel-labs/skills) 命令行，所以 `skills add` 的参数这里也能用（`--copy`、`--list` 等）；安装时默认关掉它的匿名使用统计，自己设了 `DISABLE_TELEMETRY` 或 `DO_NOT_TRACK` 就按你的来。
+
+不想用 npm：`npx skills add patton174/vulpes-icons-skill -g`，或者把 `skills/motion-icon/`（标准的 `SKILL.md` 格式）复制到 agent 读技能的位置，例如 Claude Code 是 `~/.claude/skills/`。
+
+技能里的脚本需要 Node 20 以上，还要能联网（从 npm 经 jsDelivr 或 Iconify 取原图标）。其他什么都不用装，运行时和检查器已经打包在 `skills/motion-icon/scripts/lib/` 里。
 
 ## 流程
 
@@ -25,7 +35,7 @@
 6. `preview.mjs` 出预览页给人看；
 7. `export.mjs` 导出 JSON。
 
-详见 [SKILL.md](./motion-icon/SKILL.md)。
+详见 [SKILL.md](./skills/motion-icon/SKILL.md)。
 
 ## 许可证
 

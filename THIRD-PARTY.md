@@ -1,7 +1,7 @@
 # Third-party notices
 
-The still drawings of the example icons in `motion-icon/examples/` (arrow-up, panel-left, settings) are Lucide icons and
-`bell` is a Tabler icon, used under the licences below. `motion-icon/scripts/lib/` is a bundled copy of vulpes-icons (MIT, same author).
+The still drawings of the example icons in `skills/motion-icon/examples/` (arrow-up, panel-left, settings) are Lucide icons and
+`bell` is a Tabler icon, used under the licences below. `skills/motion-icon/scripts/lib/` is a bundled copy of vulpes-icons (MIT, same author).
 
 ## Lucide (ISC) — https://github.com/lucide-icons/lucide
 

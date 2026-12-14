@@ -18,20 +18,25 @@ The skill works with icons from **Lucide, Tabler, Heroicons, Iconoir and Feather
 
 ## Install
 
-The skill is the `motion-icon/` folder, a standard `SKILL.md` skill. Copy it to wherever your agent loads skills from.
+One command puts the skill into the coding agents you use. It finds Claude Code, Codex, Cursor, Gemini CLI, OpenCode,
+GitHub Copilot and 70-odd others on your machine and asks which ones to install into:
 
 ```bash
-git clone https://github.com/patton174/vulpes-icons-skill
-cp -r vulpes-icons-skill/motion-icon ~/.claude/skills/        # Claude Code (user-wide)
-cp -r vulpes-icons-skill/motion-icon .claude/skills/          # Claude Code (one project)
+npx vulpes-icons-skill                           # pick your agents; the skill works in every project
+npx vulpes-icons-skill -a claude-code codex -y   # straight into these two, no questions
+npx vulpes-icons-skill --project                 # only the project you are in
 ```
 
-Other agents that read `SKILL.md` folders work the same way. For agents that don't, point them at
-`motion-icon/SKILL.md`.
+The installer needs Node ≥ 22.20. The list of agents and where each one keeps its skills come from the
+[skills](https://github.com/vercel-labs/skills) CLI, so its `skills add` options work here too (`--copy`, `--list` …);
+the installer turns off that CLI's anonymous usage data unless you set `DISABLE_TELEMETRY` or `DO_NOT_TRACK` yourself.
 
-The scripts need Node ≥ 20 and network access, to fetch the original icon from npm through jsDelivr or Iconify. There
-is nothing to install: the scripts carry their own copy of the vulpes-icons runtime and checker in
-`motion-icon/scripts/lib/`.
+Without npm: `npx skills add patton174/vulpes-icons-skill -g`, or copy `skills/motion-icon/` (a standard `SKILL.md`
+skill) to your agent's skills folder, e.g. `~/.claude/skills/` for Claude Code.
+
+The skill's scripts need Node ≥ 20 and network access, to fetch the original icon from npm through jsDelivr or
+Iconify. There is nothing else to install: they carry their own copy of the vulpes-icons runtime and checker in
+`skills/motion-icon/scripts/lib/`.
 
 ## What's inside
 
@@ -49,14 +54,14 @@ is nothing to install: the scripts carry their own copy of the vulpes-icons runt
 You can use the scripts without an agent too:
 
 ```bash
-node motion-icon/scripts/new.mjs tabler:bell
-node motion-icon/scripts/check.mjs bell.icon.mjs
-node motion-icon/scripts/preview.mjs bell.icon.mjs
+node skills/motion-icon/scripts/new.mjs tabler:bell
+node skills/motion-icon/scripts/check.mjs bell.icon.mjs
+node skills/motion-icon/scripts/preview.mjs bell.icon.mjs
 ```
 
 ## Updating the bundled runtime
 
-`node tools/sync-lib.mjs` rebuilds `motion-icon/scripts/lib/` from a vulpes-icons checkout next to this one
+`node tools/sync-lib.mjs` rebuilds `skills/motion-icon/scripts/lib/` from a vulpes-icons checkout next to this one
 (`../vulpes-icons`).
 
 ## Licence
