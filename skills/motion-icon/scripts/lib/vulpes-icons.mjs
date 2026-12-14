@@ -45,7 +45,7 @@ function parsePath(d) {
     while (i < n && /[\s,]/.test(d[i]))
       i++;
   };
-  const num = () => {
+  const num2 = () => {
     skip();
     const m = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/.exec(d.slice(i));
     if (!m)
@@ -78,7 +78,7 @@ function parsePath(d) {
     }
     const v = [];
     for (let a = 0; a < ARGS[lc]; a++)
-      v.push(lc === "a" && (a === 3 || a === 4) ? flag() : num());
+      v.push(lc === "a" && (a === 3 || a === 4) ? flag() : num2());
     out.push({ c: cmd, v });
     if (cmd === "m")
       cmd = "l";
@@ -190,9 +190,9 @@ function arcPoints(x1, y1, rx, ry, phi, fa, fs, x2, y2) {
   const lam = x1p * x1p / (rx * rx) + y1p * y1p / (ry * ry);
   if (lam > 1)
     rx *= Math.sqrt(lam), ry *= Math.sqrt(lam);
-  const num = rx * rx * ry * ry - rx * rx * y1p * y1p - ry * ry * x1p * x1p;
+  const num2 = rx * rx * ry * ry - rx * rx * y1p * y1p - ry * ry * x1p * x1p;
   const den = rx * rx * y1p * y1p + ry * ry * x1p * x1p;
-  const co = (fa === fs ? -1 : 1) * Math.sqrt(Math.max(0, num / den));
+  const co = (fa === fs ? -1 : 1) * Math.sqrt(Math.max(0, num2 / den));
   const cxp = co * rx * y1p / ry;
   const cyp = -co * ry * x1p / rx;
   const cx = c * cxp - s * cyp + (x1 + x2) / 2;
@@ -730,6 +730,234 @@ function inside(x, y, poly) {
 var unclipped = (d, x, y) => d.clips.every((polys) => polys.some((p) => inside(x, y, p)));
 var shrink = (d) => Math.sqrt(Math.abs(d.m[0] * d.m[3] - d.m[1] * d.m[2]));
 
+// ../vulpes-icons/packages/core/dist/safe.js
+var NUM2 = "-?(?:\\d+\\.?\\d*|\\.\\d+)(?:e[-+]?\\d+)?";
+var isNum = (v) => typeof v === "number" && Number.isFinite(v);
+var num = new RegExp(`^${NUM2}$`, "i");
+var nums2 = new RegExp(`^\\s*${NUM2}(?:[\\s,]+${NUM2})*\\s*$`, "i");
+var PATH = /^[MmLlHhVvCcSsQqTtAaZz\d\s.,eE+-]*$/;
+var TRANSFORM = new RegExp(`^(?:\\s*(?:matrix|translate|scale|rotate|skewX|skewY)\\(\\s*${NUM2}(?:[\\s,]+${NUM2})*\\s*\\)\\s*)+$`, "i");
+var PART = /^[a-z][a-z0-9-]{0,39}$/i;
+var CLIP_ID = /^mi-[a-z0-9-]{1,40}$/;
+var KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+var GITHUB_LOGIN = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
+var AGENT_NAME = /^[A-Za-z0-9][\w .+-]{0,39}$/;
+var TAGS = /* @__PURE__ */ new Set(["g", "path", "rect", "circle", "ellipse", "line", "polyline", "polygon", "clipPath", "defs"]);
+var word = (...w) => (v) => w.includes(v);
+var ATTRS = {
+  "data-p": (v) => PART.test(v),
+  id: (v) => CLIP_ID.test(v),
+  d: (v) => PATH.test(v),
+  points: (v) => nums2.test(v),
+  pathLength: (v) => num.test(v),
+  ...Object.fromEntries(["x", "y", "width", "height", "rx", "ry", "cx", "cy", "r", "x1", "y1", "x2", "y2", "opacity", "stroke-opacity", "fill-opacity", "stroke-width", "stroke-dashoffset"].map((k) => [k, (v) => num.test(v)])),
+  "stroke-dasharray": (v) => v === "none" || nums2.test(v),
+  fill: word("none", "currentColor"),
+  stroke: word("none", "currentColor"),
+  "stroke-linecap": word("butt", "round", "square"),
+  "stroke-linejoin": word("miter", "round", "bevel"),
+  "fill-rule": word("nonzero", "evenodd"),
+  "clip-rule": word("nonzero", "evenodd"),
+  transform: (v) => TRANSFORM.test(v),
+  "clip-path": (v) => /^url\(#mi-[a-z0-9-]{1,40}\)$/.test(v),
+  style: (v) => v.split(";").filter((s) => s.trim()).every((decl) => {
+    const m = /^\s*([a-z-]+)\s*:\s*(.*?)\s*$/.exec(decl);
+    if (!m)
+      return false;
+    if (m[1] === "transform-box")
+      return m[2] === "view-box" || m[2] === "fill-box";
+    if (m[1] === "transform-origin")
+      return new RegExp(`^${NUM2}(?:px)?\\s+${NUM2}(?:px)?$`, "i").test(m[2]);
+    return false;
+  })
+};
+var TOKEN = /\s*<(\/?)([A-Za-z]+)((?:\s+[A-Za-z][\w:-]*="[^"<>&]*")*)\s*(\/?)>/y;
+function checkMarkup(svg2) {
+  const out = [];
+  if (svg2.length > 5e4)
+    return [`markup is ${svg2.length} characters (at most 50000)`];
+  const stack = [];
+  const ids = /* @__PURE__ */ new Set();
+  const refs = /* @__PURE__ */ new Set();
+  TOKEN.lastIndex = 0;
+  let at = 0;
+  while (at < svg2.length) {
+    TOKEN.lastIndex = at;
+    const m = TOKEN.exec(svg2);
+    if (!m) {
+      if (svg2.slice(at).trim())
+        out.push(`markup: unexpected "${svg2.slice(at, at + 24).replace(/\s+/g, " ")}\u2026" at character ${at} (only elements with double-quoted attributes; no text, comments or entities)`);
+      break;
+    }
+    at = TOKEN.lastIndex;
+    const [, close, tag, attrs, self] = m;
+    if (!TAGS.has(tag)) {
+      out.push(`markup: <${tag}> is not allowed (only ${[...TAGS].join(", ")})`);
+      continue;
+    }
+    if (close) {
+      if (attrs || self)
+        out.push(`markup: malformed </${tag}>`);
+      if (stack.pop() !== tag)
+        out.push(`markup: </${tag}> does not close the open element`);
+      continue;
+    }
+    const seen2 = /* @__PURE__ */ new Set();
+    for (const a of attrs.matchAll(/([A-Za-z][\w:-]*)="([^"]*)"/g)) {
+      const [, k, v] = a;
+      if (seen2.has(k))
+        out.push(`markup: <${tag}> has ${k} twice`);
+      seen2.add(k);
+      const ok = ATTRS[k];
+      if (!ok)
+        out.push(`markup: attribute ${k} is not allowed`);
+      else if (!ok(v))
+        out.push(`markup: ${k}="${v.slice(0, 40)}" is not allowed`);
+      if (k === "id") {
+        if (tag !== "clipPath")
+          out.push("markup: only a <clipPath> may have an id");
+        ids.add(v);
+      }
+      if (k === "clip-path")
+        refs.add(v.slice(5, -1));
+    }
+    if (!self)
+      stack.push(tag);
+  }
+  if (stack.length)
+    out.push(`markup: <${stack.join(">, <")}> not closed`);
+  for (const r of refs)
+    if (!ids.has(r))
+      out.push(`markup: clip-path points to #${r}, which is not in the icon`);
+  return out;
+}
+var KEYS = /* @__PURE__ */ new Set(["name", "source", "svg", "hover", "click", "sym", "handoff", "impact", "spin", "strokeWidth", "optical", "credit", "derive", "derivedFrom"]);
+var PROPS = /* @__PURE__ */ new Set(["rotate", "scale", "x", "y", "move", "opacity", "d", "draw", "width"]);
+var EASES2 = /* @__PURE__ */ new Set(["io", "out", "in", "lin"]);
+var LIBRARIES = /* @__PURE__ */ new Set(["lucide", "tabler", "heroicons", "iconoir", "feather"]);
+var MAX_FRAME = 600;
+var isFrame = (f) => isNum(f) && f >= 0 && f <= MAX_FRAME;
+var plainText = (v, max) => typeof v === "string" && v.length <= max && !/[<>"&\\`*\u0000-\u001f]/.test(v);
+function checkTracks(kind, tracks, out) {
+  if (!Array.isArray(tracks))
+    return void out.push(`${kind} must be a list of tracks`);
+  if (tracks.length > 200)
+    out.push(`${kind} has ${tracks.length} tracks (at most 200)`);
+  for (const t of tracks.slice(0, 200)) {
+    if (!t || typeof t !== "object") {
+      out.push(`${kind}: a track is not an object`);
+      continue;
+    }
+    const where = `${kind} ${String(t.p).slice(0, 40)}.${String(t.prop).slice(0, 20)}`;
+    for (const k of Object.keys(t))
+      if (!["p", "prop", "k", "delay"].includes(k))
+        out.push(`${where}: unknown field ${k.slice(0, 20)}`);
+    if (typeof t.p !== "string" || !PART.test(t.p))
+      out.push(`${where}: part name must match ${PART}`);
+    if (typeof t.prop !== "string" || !PROPS.has(t.prop))
+      out.push(`${where}: prop must be one of ${[...PROPS].join(", ")}`);
+    if (t.delay !== void 0 && !isFrame(t.delay))
+      out.push(`${where}: delay must be a frame count 0\u2013${MAX_FRAME}`);
+    if (!Array.isArray(t.k) || t.k.length > 400) {
+      out.push(`${where}: keys must be a list of at most 400`);
+      continue;
+    }
+    for (const key of t.k) {
+      if (!Array.isArray(key) || key.length < 2 || key.length > 3 || !isFrame(key[0])) {
+        out.push(`${where}: a key must be [frame, value, ease?] with frame 0\u2013${MAX_FRAME}`);
+        break;
+      }
+      const v = key[1];
+      const okValue = t.prop === "d" ? typeof v === "string" && v.length <= 4e3 && PATH.test(v) : isNum(v) || Array.isArray(v) && v.length === 2 && v.every(isNum);
+      if (!okValue) {
+        out.push(`${where}: value at frame ${key[0]} is not allowed`);
+        break;
+      }
+      if (key.length === 3 && !EASES2.has(key[2])) {
+        out.push(`${where}: ease must be one of ${[...EASES2].join(", ")}`);
+        break;
+      }
+    }
+  }
+}
+function checkData(def) {
+  const out = [];
+  if (!def || typeof def !== "object" || Array.isArray(def))
+    return ["an icon must be an object"];
+  const d = def;
+  for (const k of Object.keys(d))
+    if (!KEYS.has(k))
+      out.push(`unknown field ${k.slice(0, 30)}`);
+  if (typeof d.name !== "string" || !KEBAB.test(d.name) || d.name.length > 60)
+    out.push("name must be kebab-case (a-z, 0-9, single hyphens)");
+  const src = d.source;
+  if (src !== void 0) {
+    if (!src || typeof src !== "object")
+      out.push("source must be { library, name }");
+    else {
+      for (const k of Object.keys(src))
+        if (!["library", "name", "modified"].includes(k))
+          out.push(`source: unknown field ${k.slice(0, 20)}`);
+      if (!LIBRARIES.has(src.library))
+        out.push(`source.library must be one of ${[...LIBRARIES].join(", ")}`);
+      if (typeof src.name !== "string" || !KEBAB.test(src.name))
+        out.push("source.name must be kebab-case");
+      if (src.modified !== void 0 && !plainText(src.modified, 200))
+        out.push("source.modified must be plain text (at most 200 characters)");
+    }
+  }
+  const credit = d.credit;
+  if (credit !== void 0) {
+    if (!credit || typeof credit !== "object")
+      out.push("credit must be { github, agent? }");
+    else {
+      for (const k of Object.keys(credit))
+        if (!["github", "agent"].includes(k))
+          out.push(`credit: unknown field ${k.slice(0, 20)}`);
+      if (typeof credit.github !== "string" || !GITHUB_LOGIN.test(credit.github))
+        out.push("credit.github must be a GitHub login");
+      if (credit.agent !== void 0 && (typeof credit.agent !== "string" || !AGENT_NAME.test(credit.agent)))
+        out.push("credit.agent must be a short name (letters, digits, spaces, . + - _)");
+    }
+  }
+  if (d.derive !== void 0) {
+    const v = d.derive;
+    if (!v || typeof v !== "object" || typeof v.from !== "string" || !KEBAB.test(v.from))
+      out.push("derive must be { from, rotate?, mirror? }");
+    else {
+      for (const k of Object.keys(v))
+        if (!["from", "rotate", "mirror"].includes(k))
+          out.push(`derive: unknown field ${k.slice(0, 20)}`);
+      if (v.rotate !== void 0 && ![90, -90, 180, -180, 270].includes(v.rotate))
+        out.push("derive.rotate must be 90, -90, 180 or 270");
+      if (v.mirror !== void 0 && v.mirror !== "x" && v.mirror !== "y")
+        out.push("derive.mirror must be 'x' or 'y'");
+    }
+    if (d.svg !== void 0 || d.hover !== void 0 || d.click !== void 0)
+      out.push("a derived icon has no svg, hover or click of its own");
+    return out;
+  }
+  if (typeof d.svg !== "string")
+    out.push("svg must be a string");
+  else
+    out.push(...checkMarkup(d.svg));
+  checkTracks("hover", d.hover, out);
+  checkTracks("click", d.click, out);
+  if (d.strokeWidth !== void 0 && !(isNum(d.strokeWidth) && d.strokeWidth > 0 && d.strokeWidth <= 4))
+    out.push("strokeWidth must be a number 0\u20134");
+  if (d.handoff !== void 0 && typeof d.handoff !== "boolean")
+    out.push("handoff must be true or false");
+  for (const k of ["impact", "spin"])
+    if (d[k] !== void 0 && !(Array.isArray(d[k]) && d[k].length <= 50 && d[k].every(isFrame)))
+      out.push(`${k} must be a list of frames`);
+  if (d.sym !== void 0 && !(d.sym && typeof d.sym === "object" && Object.entries(d.sym).every(([p, a]) => PART.test(p) && isNum(a))))
+    out.push("sym must map part names to angles");
+  const o = d.optical;
+  if (o !== void 0 && !(o && typeof o === "object" && Object.keys(o).every((k) => ["s", "dx", "dy"].includes(k)) && isNum(o.s) && o.s > 0.5 && o.s < 2 && isNum(o.dx) && isNum(o.dy)))
+    out.push("optical must be { s (0.5\u20132), dx, dy }");
+  return out;
+}
+
 // ../vulpes-icons/packages/core/dist/qa.js
 var QUALITY = {
   hover: { minFrames: 20, minPeak: 2.5 },
@@ -1082,6 +1310,11 @@ var inkOf = (ds) => {
 };
 var inkOfSvg = (markup) => inkOf(draw(parseSvg(markup), /* @__PURE__ */ new Map()));
 function checkIcon(def, o = {}) {
+  const unsafe = checkData(def);
+  if (unsafe.length) {
+    const none = { frames: 0, peak: 0, at: 0, steps: [], jerks: [] };
+    return { name: String(def?.name ?? "?"), ok: false, hover: none, click: none, relay: [], still: null, end: 0, lint: unsafe, problems: unsafe };
+  }
   const lintIssues = lint(def);
   const root = parseSvg(def.svg);
   const hover = measure(def, root, "hover");
@@ -1156,11 +1389,15 @@ function renderIcon(def, o = {}) {
   return `<svg ${Object.entries(a).map(([k, v]) => `${k}="${esc(v)}"`).join(" ")}>${iconBody(def, o.uid, o.optical)}</svg>`;
 }
 export {
+  AGENT_NAME,
   FRAME_MS,
+  GITHUB_LOGIN,
   H,
   QUALITY,
   absolutize,
+  checkData,
   checkIcon,
+  checkMarkup,
   formatReport,
   herm,
   herm2,

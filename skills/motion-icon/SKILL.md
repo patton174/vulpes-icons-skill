@@ -43,7 +43,15 @@ should live. Nothing to install: the scripts carry their own copy of the runtime
    light / dark, ¼-speed slow motion, frame strips). Give the user that file to open; their eye has the last word on
    whether the story reads.
 8. **Use it:** `node $S/export.mjs <name>.icon.mjs` writes `<name>.json` and prints how to use it with
-   `vulpes-icons`, `vulpes-icons-react` or `vulpes-icons-vue` (or how to contribute it to the library).
+   `vulpes-icons`, `vulpes-icons-react` or `vulpes-icons-vue`.
+9. **Contribute it, only when the user asks** (it opens a public pull request under their GitHub account):
+   `node $S/contribute.mjs <name>.icon.mjs --agent "<your agent's name>" --story "<the story in one sentence>"`.
+   Use your own product name for `--agent` ("Claude Code", "Codex", "Cursor", "Gemini CLI" …): the icon is credited
+   to the user's GitHub login and that agent, on the vulpes-icons website and in its ICONS.md. It needs the GitHub CLI
+   logged in (`gh auth status`); it re-checks the icon, refuses one the library already has, forks
+   patton174/vulpes-icons and opens the pull request without cloning. A review bot then comments with its checks and a
+   looping preview. Without `gh`, `--dry-run` writes the two files to `./vulpes-icons-pr/` and says how to send them
+   by hand. Give the user the pull request link.
 
 ## Keep related icons consistent
 

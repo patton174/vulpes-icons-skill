@@ -33,9 +33,20 @@ npx vulpes-icons-skill --project                 # 只装进当前项目
 4. 把图拆成部件，写点击和悬停；
 5. `check.mjs` 检查，直到通过；
 6. `preview.mjs` 出预览页给人看；
-7. `export.mjs` 导出 JSON。
+7. `export.mjs` 导出 JSON；
+8. 用户要的话，`contribute.mjs` 提交到图标库。
 
 详见 [SKILL.md](./skills/motion-icon/SKILL.md)。
+
+## 提交到图标库
+
+做出满意的图标，可以让 agent 提交，或者自己运行：
+
+```bash
+node skills/motion-icon/scripts/contribute.mjs bell.icon.mjs --agent "Claude Code" --story "响一下再停稳"
+```
+
+装好并登录 [GitHub CLI](https://cli.github.com/) 后，它会再检查一遍图标，确认库里还没有，然后 fork [vulpes-icons](https://github.com/patton174/vulpes-icons) 开 pull request，只有两个文件：纯 JSON 的图标和原图。署名是你的 GitHub 账号加你写的 agent 名字；合并后，官网会在图标旁显示你的头像和 agent 的 logo。审核机器人会检查并留一条带循环动图的评论。加 `--dry-run` 则只把两个文件写到 `./vulpes-icons-pr/`。详见图标库的 [CONTRIBUTING.zh-CN.md](https://github.com/patton174/vulpes-icons/blob/main/CONTRIBUTING.zh-CN.md)。
 
 ## 许可证
 

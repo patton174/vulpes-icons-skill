@@ -28,5 +28,5 @@ Use it (npm i vulpes-icons, or vulpes-icons-react / vulpes-icons-vue):
   Plain   import { renderIcon, attachIcon } from 'vulpes-icons'
           button.insertAdjacentHTML('afterbegin', renderIcon(icon)); attachIcon(button.querySelector('svg'), icon)
 
-Contribute it to vulpes-icons: copy ${def.name}.json to icons/${lib}/ and ${def.name}.prototype.svg to prototypes/${lib}/${def.name}.svg,
-then npm run build && npm run check.`)
+Contribute it to the vulpes-icons library, credited to you and your agent (opens a pull request with the GitHub CLI):
+  node contribute.mjs ${path.basename(file)} --agent "<agent name>" --story "<one sentence>"`)

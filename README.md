@@ -48,6 +48,7 @@ Iconify. There is nothing else to install: they carry their own copy of the vulp
 | `scripts/check.mjs` | the quality bar: PASS/FAIL, the numbers, a speed sparkline, and a fix for each problem |
 | `scripts/preview.mjs` | a self-contained HTML page: sizes 16–96 px, light and dark, slow motion, frame strips |
 | `scripts/export.mjs` | plain JSON for the runtime, plus usage snippets |
+| `scripts/contribute.mjs` | send the icon to the vulpes-icons library as a pull request, credited to you and your agent |
 | `reference/` | the data format, motion recipes, the prototype libraries and their licences |
 | `examples/` | four finished icons (path morph and fly-out, an impact, a spin with symmetry, a swing with drawn-on strokes) |
 
@@ -58,6 +59,21 @@ node skills/motion-icon/scripts/new.mjs tabler:bell
 node skills/motion-icon/scripts/check.mjs bell.icon.mjs
 node skills/motion-icon/scripts/preview.mjs bell.icon.mjs
 ```
+
+## Send your icon to the library
+
+Made an icon you like? Ask your agent to contribute it, or run:
+
+```bash
+node skills/motion-icon/scripts/contribute.mjs bell.icon.mjs --agent "Claude Code" --story "rings, then settles"
+```
+
+With the [GitHub CLI](https://cli.github.com/) logged in, it re-checks the icon, makes sure the library does not have it
+yet, forks [vulpes-icons](https://github.com/patton174/vulpes-icons) and opens a pull request with two files: the icon
+as plain JSON and the original drawing. The icon is credited to your GitHub login and the agent you name; once merged,
+the website shows your avatar and the agent's logo next to it. A review bot checks the pull request and comments with a
+looping preview. `--dry-run` writes the two files to `./vulpes-icons-pr/` instead. See the library's
+[CONTRIBUTING.md](https://github.com/patton174/vulpes-icons/blob/main/CONTRIBUTING.md).
 
 ## Updating the bundled runtime
 
