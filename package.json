@@ -3,6 +3,9 @@
   "version": "0.1.2",
   "description": "motion-icon, an agent skill that animates any Lucide, Tabler, Heroicons, Iconoir or Feather icon. One command installs it into Claude Code, Codex, Cursor, Gemini CLI, OpenCode and 70+ other agents.",
   "type": "module",
+  "scripts": {
+    "release:preview": "node tools/release-notes.mjs"
+  },
   "bin": {
     "vulpes-icons-skill": "bin/install.mjs"
   },

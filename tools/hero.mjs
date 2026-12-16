@@ -1,18 +1,19 @@
 // The README banner: a terminal where someone asks their agent for an animated bell and the skill reports back, and
 // the bell itself acting out its click once the check has passed. One SVG per language and theme, no script: CSS
 // keyframes and SMIL, so it plays inside an <img> on GitHub.
-// Usage: node tools/hero.mjs [path to vulpes-icons]   (default: ../vulpes-icons; writes docs/images/: hero-*.svg, logo-*.svg,
-// badge-*.svg, light and dark; run `node scripts/motion-svg.mjs --readme` there first, and run this again after a release)
+// Usage: node tools/hero.mjs [path to built vulpes-icons checkout] (default: ../vulpes-icons)
+// Regenerates logo, hero, navigation artwork and links. Shields.io serves the badges independently.
 import fs from 'node:fs'
 import path from 'node:path'
 const ROOT = path.resolve(import.meta.dirname, '..')
-const LIB = path.resolve(process.argv[2] ?? path.join(ROOT, '../vulpes-icons'))
-const { loop, iconSvg, FONT, badge, logoMark, LOGO_THEMES } = await import(path.join(LIB, 'scripts/motion-svg.mjs'))
+const LIB = path.resolve(process.argv.slice(2).find(v => !v.startsWith("--")) ?? path.join(ROOT, '../vulpes-icons'))
+const { loop, iconSvg, FONT, logoMark, LOGO_THEMES, writeNavigation, languageLink } = await import(path.join(LIB, 'scripts/motion-svg.mjs'))
 const { loadIconsOnly } = await import(path.join(LIB, 'scripts/load.mjs'))
+const { HEADER } = await import(path.join(LIB, 'scripts/readme-labels.mjs'))
 const bell = JSON.parse(fs.readFileSync(path.join(LIB, 'icons/tabler/bell.json'), 'utf8'))
 
 const FPS = 60
-const TOTAL = 600 // a 10-second loop
+const TOTAL = HEADER.frames
 const DUR = `${TOTAL / FPS}s`
 const MONO = "font-family=\"ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace\""
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -45,24 +46,29 @@ const THEMES = {
   dark: { term: '#111113', termLine: '#2e2e33', ink: '#fafafa', muted: '#a1a1aa' }
 }
 
-// visible from frame `from` until the fade at the end of the loop
-const showFrom = (from) => `<animate attributeName="opacity" dur="${DUR}" repeatCount="indefinite" calcMode="linear" keyTimes="0;${kt(from)};${kt(from + 8)};${kt(540)};${kt(560)};1" values="0;0;1;1;0;0"/>`
+// Keep the completed example readable until the terminal takes its turn.
+const showFrom = (from, typed = false) => {
+  const start = HEADER.terminal
+  const times = [0, start - 16, start - 4, start + from, start + from + (typed ? 1 : 8), TOTAL]
+  return `<animate attributeName="opacity" dur="${DUR}" repeatCount="indefinite" keyTimes="${times.map(kt).join(';')}" values="1;1;0;0;1;1"/>`
+}
 
 function hero(lang, theme) {
   const c = COPY[lang]
   const t = THEMES[theme]
   // the prompt types itself, two frames a character
   const chars = [...c.prompt]
-  const typed = chars.map((ch, i) => `<tspan opacity="0">${esc(ch)}${showFrom(14 + i * 2).replace('calcMode="linear"', 'calcMode="discrete"').replace(`;${kt(14 + i * 2 + 8)};`, `;${kt(14 + i * 2 + 1)};`)}</tspan>`).join('')
+  const typed = chars.map((ch, i) => `<tspan>${esc(ch)}${showFrom(14 + i * 2, true)}</tspan>`).join('')
   const doneTyping = 14 + chars.length * 2
   const lines = c.rows.map(([k, v], i) => {
     const y = 128 + i * 30
     const from = doneTyping + 26 + i * 22
     const val = Array.isArray(v) ? `<tspan fill="#4ade80" font-weight="700">${esc(v[0])}</tspan><tspan fill="#d4d4d8">${esc(v[1])}</tspan>` : esc(v)
-    return `<g opacity="0">${showFrom(from)}${k ? `<text x="28" y="${y}" font-size="13" fill="#71717a" ${MONO}>${esc(k)}</text>` : ''}<text x="${k ? 92 : 28}" y="${y}" font-size="13" fill="${k ? '#d4d4d8' : '#a1a1aa'}" ${MONO}>${val}</text></g>`
+    return `<g>${showFrom(from)}${k ? `<text x="28" y="${y}" font-size="13" fill="#71717a" ${MONO}>${esc(k)}</text>` : ''}<text x="${k ? 92 : 28}" y="${y}" font-size="13" fill="${k ? '#d4d4d8' : '#a1a1aa'}" ${MONO}>${val}</text></g>`
   })
   // the bell plays right after the files are written
-  const start = doneTyping + 26 + 3 * 22 + 14
+  const complete = doneTyping + 26 + 3 * 22 + 14
+  const start = HEADER.terminal + complete
   const b = loop(bell, 'click', { uid: 'b', lead: start, total: TOTAL })
   // gold while it rings, like everything that plays in these READMEs
   const gold = LOGO_THEMES[theme].gold
@@ -77,8 +83,8 @@ function hero(lang, theme) {
     `<line x1="0.5" y1="66.5" x2="539.5" y2="66.5" stroke="${t.termLine}"/>` +
     `<text x="28" y="98" font-size="13.5" fill="#fafafa" ${MONO}><tspan fill="#f59e0b">❯ </tspan>${typed}</text>` +
     lines.join('') +
-    // back at the prompt, the cursor blinking, once the files are written
-    `<g opacity="0">${showFrom(start)}<text x="28" y="252" font-size="13.5" fill="#f59e0b" ${MONO}>❯</text><rect x="46" y="240" width="8" height="15" fill="#a1a1aa"><animate attributeName="opacity" dur="1.1s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.5" values="1;0"/></rect></g>` +
+    // back at the prompt, once the files are written
+    `<g>${showFrom(complete)}<text x="28" y="252" font-size="13.5" fill="#f59e0b" ${MONO}>❯</text><rect x="46" y="240" width="8" height="15" fill="#a1a1aa"></rect></g>` +
     iconSvg({ x: 652, y: 64, size: 120, cls: 'b', stroke: 'currentColor', strokeWidth: 1, body: b.body }) +
     `<text x="712" y="236" text-anchor="middle" font-size="13" fill="${t.muted}" ${FONT}>${esc(c.caption)}</text>` +
     '</svg>\n'
@@ -88,12 +94,20 @@ function hero(lang, theme) {
 const dir = path.join(ROOT, 'docs/images')
 fs.mkdirSync(dir, { recursive: true })
 for (const lang of Object.keys(COPY)) for (const theme of Object.keys(THEMES)) fs.writeFileSync(path.join(dir, `hero-${lang}-${theme}.svg`), hero(lang, theme))
-// the library's logo with this skill's name in the middle, and the badges in the same gold (the version is this
-// package's: run again after a release)
 const lucide = loadIconsOnly().lucide
 const byName = (n) => lucide.find((d) => d.name === n) ?? (() => { throw new Error(`no lucide/${n}`) })()
 for (const theme of ['light', 'dark']) fs.writeFileSync(path.join(dir, `logo-${theme}.svg`), logoMark(byName, { theme, title: 'motion', label: 'ICON' }))
-const version = 'v' + JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version
-const BADGES = { npm: ['vulpes-icons-skill', version], agents: ['works in', '70+ agents'], licence: ['licence', 'MIT + Commons Clause'] }
-Object.entries(BADGES).forEach(([k, [label, value]], n) => { for (const theme of ['light', 'dark']) fs.writeFileSync(path.join(dir, `badge-${k}-${theme}.svg`), badge(label, value, n, theme)) })
-console.log(`hero → docs/images/hero-{en,zh}-{light,dark}.svg, logo-{light,dark}.svg, badges (${version})`)
+writeNavigation(dir, byName, [
+  { id: 'site', icon: 'globe', width: 25,
+    en: ['See the icons', 'Site', 95, 'https://patton174.github.io/vulpes-icons/'],
+    zh: ['在线看图标', '图标', 75, 'https://patton174.github.io/vulpes-icons/'] },
+  { id: 'all', icon: 'library-big', width: 29,
+    en: ['Icon library', 'Library', 79, 'https://github.com/patton174/vulpes-icons'],
+    zh: ['图标库', '仓库', 45, 'https://github.com/patton174/vulpes-icons'] },
+  { id: 'guide', icon: 'file-text', width: 27,
+    en: ['SKILL.md', 'Skill', 68, './skills/motion-icon/SKILL.md'],
+    zh: ['SKILL.md', '技能', 68, './skills/motion-icon/SKILL.md'] },
+  languageLink(19)
+], ROOT)
+
+console.log('README logo, hero and navigation updated')

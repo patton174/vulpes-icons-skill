@@ -2,23 +2,24 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/images/logo-dark.svg">
-  <img src="./docs/images/logo-light.svg" width="280" alt="motion-icon 的标志：名字居中，外面三圈小线条图标由内向外渐淡、缓缓转动；内圈图标轮流放大、变成金色，演一遍点击时的小故事。">
+  <img src="./docs/images/logo-light.svg" width="224" alt="motion-icon 的标志：名字居中，外面三圈小线条图标由内向外渐淡、缓缓转动；内圈图标轮流放大、变成金色，演一遍点击时的小故事。">
 </picture>
 
-**把任意线条图标做成动态图标的 agent 技能。**
+<p align="center">
+<a href="https://www.npmjs.com/package/vulpes-icons-skill"><img src="https://img.shields.io/npm/v/vulpes-icons-skill?style=flat-square&amp;labelColor=25282f&amp;label=vulpes-icons-skill&amp;logo=npm&amp;logoColor=ffffff&amp;color=ae454a" alt="vulpes-icons-skill on npm"></a>
+<a href="./skills/motion-icon/SKILL.md"><img src="https://img.shields.io/badge/Agents-70%2B-16759f?style=flat-square&amp;labelColor=25282f" alt="Works in 70+ agents"></a>
+<a href="./LICENSE.md"><img src="https://img.shields.io/badge/License-MIT%20%2B%20Commons%20Clause-626775?style=flat-square&amp;labelColor=25282f" alt="MIT with Commons Clause"></a>
+<a href="https://github.com/patton174/vulpes-icons-skill/stargazers"><img src="https://img.shields.io/github/stars/patton174/vulpes-icons-skill?style=flat-square&amp;labelColor=25282f&amp;logo=github&amp;logoColor=white&amp;label=Stars&amp;color=e6b75d" alt="GitHub Stars"></a>
+</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/images/hero-zh-dark.svg">
-  <img src="./docs/images/hero-zh-light.svg" width="880" alt="终端里，有人让 agent 把 Tabler 的铃铛做成通知按钮的动态图标；技能取图、写故事、检查通过、写出文件。旁边的铃铛响了起来。">
+  <img src="./docs/images/hero-zh-light.svg" width="100%" alt="终端里，有人让 agent 把 Tabler 的铃铛做成通知按钮的动态图标；技能取图、写故事、检查通过、写出文件。旁边的铃铛响了起来。">
 </picture>
 
-[在线看图标](https://patton174.github.io/vulpes-icons/) · [图标库](https://github.com/patton174/vulpes-icons) · [SKILL.md](./skills/motion-icon/SKILL.md) · [English](./README.md)
-
-<p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-npm-dark.svg"><img src="./docs/images/badge-npm-light.svg" height="22" alt="vulpes-icons-skill on npm"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-agents-dark.svg"><img src="./docs/images/badge-agents-light.svg" height="22" alt="works in 70+ agents"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-licence-dark.svg"><img src="./docs/images/badge-licence-light.svg" height="22" alt="licence: MIT + Commons Clause"></picture>
-</p>
+<!-- nav:start -->
+<p align="center"><a href="https://patton174.github.io/vulpes-icons/"><img src="./docs/images/nav-site-zh.svg" width="25%" height="48" alt="在线看图标"></a><a href="https://github.com/patton174/vulpes-icons"><img src="./docs/images/nav-all-zh.svg" width="29%" height="48" alt="图标库"></a><a href="./skills/motion-icon/SKILL.md"><img src="./docs/images/nav-guide-zh.svg" width="27%" height="48" alt="SKILL.md"></a><a href="./README.md"><img src="./docs/images/nav-lang-zh.svg" width="19%" height="48" alt="English"></a></p>
+<!-- nav:end -->
 
 </div>
 

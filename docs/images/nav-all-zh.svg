@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="48" role="img" aria-label="图标库">
+<title>图标库</title>
+<style>
+:root{--ink:#24252c;--icon:#545763;--accent:#b7790b;--number:#976207}
+@media(prefers-color-scheme:dark){:root{--ink:#ececf0;--icon:#bec1cb;--accent:#f4c36e;--number:#e7b86a}}
+text{font:550 15px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",Helvetica,Arial,sans-serif;fill:var(--ink)}
+.count{font:600 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--number)}
+@keyframes nav1k0{0%{rotate:0deg}32.037%{rotate:0deg}32.13%{rotate:-0.328deg}32.222%{rotate:-1.075deg}32.315%{rotate:-2deg}32.407%{rotate:-2.925deg}32.5%{rotate:-3.672deg}32.593%{rotate:-4deg}32.685%{rotate:-3.163deg}32.778%{rotate:-1.052deg}32.87%{rotate:1.886deg}32.963%{rotate:5.324deg}33.056%{rotate:9deg}33.148%{rotate:12.676deg}33.241%{rotate:16.114deg}33.333%{rotate:19.052deg}33.426%{rotate:21.163deg}33.519%{rotate:22deg}35%{rotate:22deg}35.093%{rotate:21.844deg}35.185%{rotate:21.326deg}35.278%{rotate:20.341deg}35.37%{rotate:18.736deg}35.463%{rotate:16.264deg}35.556%{rotate:12.504deg}35.648%{rotate:6.649deg}35.741%{rotate:-3deg}35.833%{rotate:-2.546deg}35.926%{rotate:-1.565deg}36.019%{rotate:-0.435deg}36.111%{rotate:0.546deg}36.204%{rotate:1deg}36.296%{rotate:0.887deg}36.389%{rotate:0.641deg}36.481%{rotate:0.359deg}36.574%{rotate:0.113deg}36.667%{rotate:0deg}100%{rotate:0deg}}@keyframes nav1k1{0%{translate:0px 0px}32.778%{translate:0px 0px}32.87%{translate:0px -0.148px}32.963%{translate:0px -0.522px}33.056%{translate:0px -1.041px}33.148%{translate:0px -1.65px}33.241%{translate:0px -2.3px}33.333%{translate:0px -2.95px}33.426%{translate:0px -3.559px}33.519%{translate:0px -4.078px}33.611%{translate:0px -4.452px}33.704%{translate:0px -4.6px}33.796%{translate:0px -4.633px}33.889%{translate:0px -4.708px}33.981%{translate:0px -4.8px}34.074%{translate:0px -4.892px}34.167%{translate:0px -4.967px}34.259%{translate:0px -5px}34.352%{translate:0px -4.959px}34.444%{translate:0px -4.819px}34.537%{translate:0px -4.548px}34.63%{translate:0px -4.09px}34.722%{translate:0px -3.349px}34.815%{translate:0px -2.133px}34.907%{translate:0px 0px}35%{translate:0px -0.161px}35.093%{translate:0px -0.439px}35.185%{translate:0px -0.6px}35.278%{translate:0px -0.5px}35.37%{translate:0px -0.3px}35.463%{translate:0px -0.1px}35.556%{translate:0px 0px}100%{translate:0px 0px}}@keyframes nav1k2{0%{translate:0px 0px}35.741%{translate:0px 0px}35.833%{translate:-0.5px 0px}35.926%{translate:-1px 0px}36.019%{translate:-0.767px 0px}36.111%{translate:-0.3px 0px}36.204%{translate:0.167px 0px}36.296%{translate:0.4px 0px}36.389%{translate:0.355px 0px}36.481%{translate:0.257px 0px}36.574%{translate:0.143px 0px}36.667%{translate:0.045px 0px}36.759%{translate:0px 0px}100%{translate:0px 0px}}.nav1 [data-p="lean"]{animation:nav1k0 18s linear infinite,nav1k1 18s linear infinite}.nav1 [data-p="books"]{animation:nav1k2 18s linear infinite}
+@keyframes tint{0%,31.667%,37.963%,100%{color:var(--icon)}32.5%,36.296%{color:var(--accent)}}
+@keyframes trace{0%,31.667%{transform:translateX(-101%)}33.519%,35.741%{transform:translateX(0)}37.963%,100%{transform:translateX(101%)}}
+.mark{color:var(--icon);translate:-2.333px 0;animation:tint 18s ease-in-out infinite}
+.trace{fill:var(--accent);transform-box:fill-box;animation:trace 18s cubic-bezier(.45,0,.2,1) infinite}
+.compact,.still{display:none}
+@media(max-width:188.5px){.group{scale:.88}}
+@media(max-width:159.5px){
+  .group{scale:1;translate:0px 0}
+  .full{display:none}.compact{display:inline}.compact text{font-size:11.5px}.compact .count{font-size:9px}
+  .mark{translate:-12.5px 0;scale:.68}
+}
+@media(max-width:130.5px){
+  .group{scale:.85;translate:10.63px 0}.compact .count{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.nav1,.trace{display:none}.still{display:inline}}
+</style>
+<svg x="28.73563%" y="50%" width="1" height="1" overflow="visible">
+<g class="group"><g class="mark"><svg x="-13" y="-13" width="26" height="26" viewBox="0 0 24 24" class="nav1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><g data-p="books" style="transform-box:view-box;transform-origin:7px 21px"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/></g><g data-p="lean" style="transform-box:view-box;transform-origin:17.4px 20.7px"><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></g></svg><svg x="-13" y="-13" width="26" height="26" viewBox="0 0 24 24" class="still" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><g data-p="books" style="transform-box:view-box;transform-origin:7px 21px"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/></g><g data-p="lean" style="transform-box:view-box;transform-origin:17.4px 20.7px"><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></g></svg></g>
+<g class="full">
+<text x="16.667" y="5">图标库</text>
+<svg x="16.667" y="12" width="45" height="2" overflow="hidden"><rect class="trace" width="100%" height="1.5"/></svg>
+</g>
+<g class="compact">
+<text x="-1.5" y="4">仓库</text>
+<svg x="-1.5" y="9" width="23" height="2" overflow="hidden"><rect class="trace" width="100%" height="1.5"/></svg>
+</g></g>
+</svg></svg>

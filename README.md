@@ -2,23 +2,24 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/images/logo-dark.svg">
-  <img src="./docs/images/logo-light.svg" width="280" alt="The motion-icon logo: the name in the middle of three rings of small line icons that fade outwards and slowly turn; one at a time an inner icon swells, turns gold and acts out its click.">
+  <img src="./docs/images/logo-light.svg" width="224" alt="The motion-icon logo: the name in the middle of three rings of small line icons that fade outwards and slowly turn; one at a time an inner icon swells, turns gold and acts out its click.">
 </picture>
 
-**An agent skill that turns any line icon into an animated one.**
+<p align="center">
+<a href="https://www.npmjs.com/package/vulpes-icons-skill"><img src="https://img.shields.io/npm/v/vulpes-icons-skill?style=flat-square&amp;labelColor=25282f&amp;label=vulpes-icons-skill&amp;logo=npm&amp;logoColor=ffffff&amp;color=ae454a" alt="vulpes-icons-skill on npm"></a>
+<a href="./skills/motion-icon/SKILL.md"><img src="https://img.shields.io/badge/Agents-70%2B-16759f?style=flat-square&amp;labelColor=25282f" alt="Works in 70+ agents"></a>
+<a href="./LICENSE.md"><img src="https://img.shields.io/badge/License-MIT%20%2B%20Commons%20Clause-626775?style=flat-square&amp;labelColor=25282f" alt="MIT with Commons Clause"></a>
+<a href="https://github.com/patton174/vulpes-icons-skill/stargazers"><img src="https://img.shields.io/github/stars/patton174/vulpes-icons-skill?style=flat-square&amp;labelColor=25282f&amp;logo=github&amp;logoColor=white&amp;label=Stars&amp;color=e6b75d" alt="GitHub Stars"></a>
+</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/images/hero-en-dark.svg">
-  <img src="./docs/images/hero-en-light.svg" width="880" alt="A terminal: someone asks their agent to animate the Tabler bell for a notifications button; the skill fetches the icon, writes its story, passes the check and writes the files. Beside it, the bell rings.">
+  <img src="./docs/images/hero-en-light.svg" width="100%" alt="A terminal: someone asks their agent to animate the Tabler bell for a notifications button; the skill fetches the icon, writes its story, passes the check and writes the files. Beside it, the bell rings.">
 </picture>
 
-[See the icons](https://patton174.github.io/vulpes-icons/) · [Icon library](https://github.com/patton174/vulpes-icons) · [SKILL.md](./skills/motion-icon/SKILL.md) · [中文](./README.zh-CN.md)
-
-<p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-npm-dark.svg"><img src="./docs/images/badge-npm-light.svg" height="22" alt="vulpes-icons-skill on npm"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-agents-dark.svg"><img src="./docs/images/badge-agents-light.svg" height="22" alt="works in 70+ agents"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-licence-dark.svg"><img src="./docs/images/badge-licence-light.svg" height="22" alt="licence: MIT + Commons Clause"></picture>
-</p>
+<!-- nav:start -->
+<p align="center"><a href="https://patton174.github.io/vulpes-icons/"><img src="./docs/images/nav-site-en.svg" width="25%" height="48" alt="See the icons"></a><a href="https://github.com/patton174/vulpes-icons"><img src="./docs/images/nav-all-en.svg" width="29%" height="48" alt="Icon library"></a><a href="./skills/motion-icon/SKILL.md"><img src="./docs/images/nav-guide-en.svg" width="27%" height="48" alt="SKILL.md"></a><a href="./README.zh-CN.md"><img src="./docs/images/nav-lang-en.svg" width="19%" height="48" alt="中文"></a></p>
+<!-- nav:end -->
 
 </div>
 

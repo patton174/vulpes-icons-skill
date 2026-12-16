@@ -1,0 +1,32 @@
+{
+  "base": "a20a2ed7e1cd1134ab849a20c0b2429eb8914d76",
+  "snapshot": "a49a9782f1009e1493c36ad3a273d8450de98806",
+  "title": ["把自己的图标提交到库里", "Contribute a motion icon"],
+  "summary": [
+    "图标做好后，可以请助手代你发起拉取请求。它会先检查动作和原图，再把你的 GitHub 账号和所用工具写进署名。",
+    "Ask your agent to open a pull request for your icon. It checks the animation against its original drawing and credits your GitHub account and the agent you used."
+  ],
+  "features": [
+    {
+      "icon": "send",
+      "component": "Submit a pull request",
+      "path": "skills/motion-icon/scripts/contribute.mjs",
+      "description": ["提交图标", "你说要提交，助手才会检查重名、建分支、提 PR。", "On request, the agent checks for duplicates, creates a branch and opens a pull request."],
+      "github": "patton174"
+    },
+    {
+      "icon": "file-text",
+      "component": "Local export",
+      "path": "skills/motion-icon/scripts/contribute.mjs",
+      "description": ["本地导出", "用 --dry-run 在本地查看 JSON 和 SVG。", "Use --dry-run to inspect the icon JSON and its SVG prototype locally."],
+      "github": "patton174"
+    },
+    {
+      "icon": "users-round",
+      "component": "Contributor credits",
+      "path": "skills/motion-icon/SKILL.md",
+      "description": ["贡献署名", "合并后，图标库会显示贡献者的 GitHub 账号和使用的助手。", "After the pull request is merged, the library displays the contributor and their agent."],
+      "github": "patton174"
+    }
+  ]
+}
